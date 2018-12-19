@@ -1,30 +1,46 @@
 ## 1. Prerequisites
 
+You will need:
+
+* a registered domain name
+* a wildcard SSL certificate
+
 ### Register a domain:
 
-Before starting any e-mail phishing campaign, you will need a domain name. 
-
-This domain should be as similar to the original as possible, in order to minimize the risk of being easily spotted by the user. 
+Before you start any e-mail phishing campaign, you will need a credible domain name. 
+Obviously, in order to minimize the risk of being easily spotted by the user the chosen domain should be as similar to the original as possible.
 
 Modlishka currently supports the following domain schemes:
 
-**a. 'One to One' Domain translation**
+**a. _'One to One'_ Domain translation**
 
-Example: victim.cc for victim.com.
-Tip: Try to find domain names with different tlds or that include typos.
+Example: victim.cc or victin.com for the target domain victim.com 
+Tip: Try to find domain names with different tlds or that are mistyped.
 
-**b. 'Nested' domain translation**
+**b. _'Nested'_ domain translation**
 
-Example: victim.com.test.com
+Example: victim.com.α.host
 Tip: Try to find the shortest possible domain name and include the target domain as a subdomain.
 
-The choice of the best approach is yours. There are a lot of different registrars out there which you can use to find you perfect domain.
+The choice of the right approach is yours. There are a lot of different registrars out there which you can use to find you perfect domain.
 
 ### Fetch an SSL certificate
 
-SSL certificate in most cases gives an impression that the website is trusted. If you want to raise the effectiveness of you campaigns you should get one for your phishing domain. 
+SSL certificate in most cases gives a victum user an impression that the website is trusted. 
+If you want to raise the effectiveness of your campaigns you should also get one for your phishing domain. 
 
-Modlishka requires a wildcard certificate for you domain. 
+Modlishka requires a wildcard certificate for you phishing domain, which can be obtained manually through one of your registrars or you can use LetsEncrypt and acme.sh script to automate this part. You will need a PEM certificate and key in order to use it with Modlishka.
+
+There's a plugin called 'letsencrypt' that is basically a wrapper around 'acme.sh' script. It will however, fetch a certificate and pre-generate a JSON config file for you.
+
+Use the following command to generate a certificate for 'nested' domains:
+
+./proxy -plugins letsencrypt -acmeDNSMethod dns_aws -acmeDomain example.com.evildomain.co -acmePath acme.sh/acme.sh -acmeOuput /tmp/
+
+or this for a simple '1:1' translation:
+
+./proxy -plugins letsencrypt -acmeDNSMethod dns_aws -acmeDomain evildomain.co -acmePath acme.sh/acme.sh -acmeOuput /tmp/
+
 
 
 
