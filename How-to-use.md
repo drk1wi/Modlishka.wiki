@@ -33,7 +33,7 @@ Modlishka requires a wildcard certificate for you phishing domain, which can be 
 
 There's a plugin called 'letsencrypt' that is basically a wrapper around 'acme.sh' script. It will however, fetch a certificate and pre-generate a JSON config file for you.
 
-Use the following command to generate a certificate for 'nested' domains:
+Use the following command to generate JSON configuration file with a certificate for 'nested' domain:
 
     ./proxy -plugins letsencrypt -acmeDNSMethod dns_aws -acmeDomain example.com.evildomain.co -acmePath acme.sh/acme.sh -acmeOuput /tmp/
 
