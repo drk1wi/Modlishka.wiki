@@ -1,6 +1,10 @@
 Welcome to the 'Modlishka' wiki page!
 
+This page will give you a fast overview on how to start using the reverse proxy.
 
 ## 1. How to install
 
-## 1. How to use
+https://github.com/drk1wi/Modlishka/wiki/How-to-install
+
+## 2. How to use Modlishka
+https://github.com/drk1wi/Modlishka/wiki/How-to-use
