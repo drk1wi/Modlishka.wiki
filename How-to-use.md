@@ -1,9 +1,11 @@
 ## 1. Prerequisites
 
-You will need:
+To run a good campaign you will need:
 
 * a registered domain name
-* a wildcard SSL certificate
+* a wildcard SSL certificate 
+
+Note: These are actually optional if you don't want to run over TLS or register your own domain.
 
 ### Register a domain:
 
