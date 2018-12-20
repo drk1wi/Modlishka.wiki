@@ -12,6 +12,12 @@ Note: These are actually optional if you don't want to run over TLS or register 
 Before you start any e-mail phishing campaign, you will need a credible domain name. 
 Obviously, in order to minimize the risk of being easily spotted by the user the chosen domain should be as similar to the original as possible.
 
+The registered domain should point to the server where Modlishka is currently running.
+
+Add '**A**' record with the right IP address and a wildcard '**CNAME**' '*' record. 
+
+All subdomains should resolve to the same IP address.
+
 Modlishka currently supports the following domain schemes:
 
 **a. _'One to One'_ Domain translation**
@@ -45,8 +51,14 @@ or this for a simple '1:1' translation:
 
 
 
+## 1. Using the tool
 
+You can use and configure Modlishka through the command line parameters. 
+
+    ./sudo ./dist/proxy   -target https://target-domain.com -phishing phishing.dev -listeningPort 80
  
+where the **target** parameter points to the domain that should be proxied (url scheme should be included)
+and **phishing** defines the phishing domain.
 
 
 
