@@ -55,10 +55,42 @@ or this for a simple '1:1' translation:
 
 You can use and configure Modlishka through the command line parameters. 
 
+The following command will launch the proxy without any encryption (it's also a great way to MITM pages and strip encryption from the whole communication channel for the target web page) 
+
     ./sudo ./dist/proxy   -target https://target-domain.com -phishing phishing.dev -listeningPort 80
  
 where the **target** parameter points to the domain that should be proxied (url scheme should be included)
-and **phishing** defines the phishing domain.
+and **phishing** defines the phishing domain. 
 
+A better and more convenient approach is to use JSON configuration files. You can find example files [here](https://github.com/drk1wi/Modlishka/templates/).
+
+    ./sudo ./dist/proxy   -config you.config.json
+
+Note: Ensure to add a certificate to the configuration file if you want to serve pages over TLS.
+
+Example configuration file:
+
+    {
+      "phishingDomain": "phishing-domain.com.dev",
+      "listeningPort": "443",
+      "listeningAddress": "127.0.0.1",
+      "target": "https://target-domain.com",
+      "targetResources": "",
+      "targetRules":         "PC9oZWFkPg==:",
+      "terminateTriggers": "",
+      "terminateRedirectUrl": "",
+      "trackingCookie": "id",
+      "trackingParam": "id",
+      "useTls": true,
+      "jsRules":"",
+      "debug": true,
+      "logPostOnly": false,
+      "disableSecurity": false,
+      "log": "ms.log",
+      "plugins": "all",
+      "cert": "",
+      "certKey": "",
+      "certPool": ""
+    }
 
 
