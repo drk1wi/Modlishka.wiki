@@ -51,7 +51,7 @@ or this for a simple '1:1' translation:
 
 
 
-## 1. Using the tool
+## 2. Using the tool
 
 You can use and configure Modlishka through the command line parameters. 
 
@@ -86,7 +86,7 @@ Example configuration file:
       "debug": true,
       "logPostOnly": false,
       "disableSecurity": false,
-      "log": "ms.log",
+      "log": "requests.log",
       "plugins": "all",
       "cert": "",
       "certKey": "",
