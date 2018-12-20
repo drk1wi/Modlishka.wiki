@@ -9,3 +9,7 @@ https://github.com/drk1wi/Modlishka/wiki/How-to-install
 ## 2. How to use Modlishka
 
 https://github.com/drk1wi/Modlishka/wiki/How-to-use
+
+## 3. FAQ
+
+https://github.com/drk1wi/Modlishka/wiki/FAQ
