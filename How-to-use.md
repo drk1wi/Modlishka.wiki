@@ -93,4 +93,88 @@ Example configuration file:
       "certPool": ""
     }
 
+Modlishka supports the following parameters:
+
+    
+ * **acmeDNSMethod** 
+      
+This is the 'letsencrypt' plugin parameter, that defines the dns verification method for you DNS service, that will be used during automatic SSL certificate generation.
+
+There are currently over 55 available. Please refer to 'acme.sh' [documentation](https://github.com/Neilpang/acme.sh/tree/master/dnsapi). 
+
+Remember to export you API keys as env. variables.
+
+
+* **acmeDomain**
+        	Phishing domain for which we want to grab the LetsEncrypt certificate
+      
+      -acmeOuput string
+        	Output directory for the generated json config file (default "/tmp/")
+      
+      -acmePath string
+        	Path to the Acme.sh executable
+      
+      -cert string
+        	base64 encoded TLS certificate
+      
+      -certKey string
+        	base64 encoded TLS certificate key
+      
+      -certPool string
+        	base64 encoded Certification Authority certificate
+      
+      -config string
+        	JSON configuration file. Convenient instead of using command line switches.
+      
+      -debug
+        	Print debug information
+      
+      -disableSecurity
+        	Disable security features like anti-SSRF. Disable at your own risk.
+      
+      -jsRules string
+        	Comma separated list of URL patterns and JS base64 encoded payloads that will be injected. 
+      
+      -listeningAddress string
+        	Listening address (default "127.0.0.1")
+      
+      -listeningPort string
+        	Listening port (default "443")
+      
+      -log string
+        	Local file to which fetched requests will be written (appended)
+      
+      -phishing string
+        	Phishing domain to create - Ex.: target.co
+      
+      -plugins string
+        	Comma seperated list of enabled plugin names (default "all")
+      
+      -postOnly
+        	Log only HTTP POST requests
+      
+      -rules string
+        	Comma separated list of 'string' patterns and their replacements. 
+      
+      -target string
+        	Main target to proxy - Ex.: https://target.com
+      
+      -targetRes string
+        	Comma separated list of target subdomains that need to pass through the  proxy 
+      
+      -terminateTriggers string
+        	Comma separated list of URLs from target's origin which will trigger session termination
+      
+      -terminateUrl string
+        	URL to redirect the client after session termination triggers
+      
+      -tls
+        	Enable TLS (default false)
+      
+      -trackingCookie string
+        	Name of the HTTP cookie used to track the victim (default "id")
+      
+      -trackingParam string
+        	Name of the HTTP parameter used to track the victim (default "id")
+
 
