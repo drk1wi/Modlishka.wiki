@@ -125,7 +125,9 @@ Remember to export you API keys as env. variables.
       
       -config string
         	JSON configuration file. Convenient instead of using command line switches.
-      
+      -credParams string
+          	Credential regexp collector with matching groups. Example baase64(username_regex),baase64(password_regex)
+
       -debug
         	Print debug information
       
