@@ -104,27 +104,36 @@ There are currently over 55 available. Please refer to 'acme.sh' [documentation]
 
 Remember to export you API keys as env. variables.
 
-
 * **acmeDomain**
-        	Phishing domain for which we want to grab the LetsEncrypt certificate
+
+Phishing domain for which we want to grab the SSL certificate. For example : my-phishing-domain.com.
+TIP: Domains can have multiple levels.
       
-      -acmeOuput string
-        	Output directory for the generated json config file (default "/tmp/")
+ * **acmeOuput**     
+
+Output directory for the generated JSON config file (default "/tmp/"). 
+After the configuration file is generated, make sure that all of the required settings are set.
+  
+ * **acmeOuput**        
+
+Path to the acme.sh bash script.
       
-      -acmePath string
-        	Path to the Acme.sh executable
-      
-      -cert string
-        	base64 encoded TLS certificate
-      
-      -certKey string
-        	base64 encoded TLS certificate key
-      
-      -certPool string
-        	base64 encoded Certification Authority certificate
-      
-      -config string
-        	JSON configuration file. Convenient instead of using command line switches.
+ * **cert** 
+In case, for some reason, you want to provide the content of the PEM certificate through the command line parameter. Base64 encode it to create a single string (bash is very picky about extra chars.)       	
+ 
+ * **certKey**     
+
+Similar as in case of the certificate, base64 encode the SSL certificate key.
+ 
+ * **certPool**    
+Base64 encoded Certification Authority certificate
+  
+ * **config**     
+Path to the JSON configuration file.
+It is recommended to either use cmd line parameters or configuration files.
+ 
+ * **credParams**       
+
       -credParams string
           	Credential regexp collector with matching groups. Example baase64(username_regex),baase64(password_regex)
 
