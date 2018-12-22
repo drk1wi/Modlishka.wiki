@@ -18,6 +18,8 @@ Add '**A**' record with the right IP address and a wildcard '**CNAME**' '*' reco
 
 All subdomains should resolve to the same IP address.
 
+If you need an temporary domain for testing on your local machine  you can use : **loopback.modlishka.io domain** (resolves to 127.0.0.1 for *.loopback.modlishka.io) 
+
 Modlishka currently supports the following domain schemes:
 
 **a. _'One to One'_ Domain translation**
@@ -43,11 +45,11 @@ There's a plugin called 'letsencrypt' that is basically a wrapper around 'acme.s
 
 Use the following command to generate JSON configuration file with a certificate for 'nested' domain:
 
-    ./proxy -plugins letsencrypt -acmeDNSMethod dns_aws -acmeDomain example.com.evildomain.co -acmePath acme.sh/acme.sh -acmeOuput /tmp/
+    ./proxy -plugins letsencrypt -acmeDNSMethod dns_aws -acmeDomain example.com.loopback.modlishka.io -acmePath acme.sh/acme.sh -acmeOuput /tmp/
 
 or this for a simple '1:1' translation:
 
-    ./proxy -plugins letsencrypt -acmeDNSMethod dns_aws -acmeDomain evildomain.co -acmePath acme.sh/acme.sh -acmeOuput /tmp/
+    ./proxy -plugins letsencrypt -acmeDNSMethod dns_aws -acmeDomain loopback.modlishka.io -acmePath acme.sh/acme.sh -acmeOuput /tmp/
 
 
 
@@ -57,7 +59,7 @@ You can use and configure Modlishka through the command line parameters.
 
 The following command will launch the proxy without any encryption (it's also a great way to MITM pages and strip encryption from the whole communication channel for the target web page) 
 
-    ./sudo ./dist/proxy   -target https://target-domain.com -phishing phishing.dev -listeningPort 80
+    ./sudo ./dist/proxy   -target https://target-domain.com -phishing loopback.modlishka.io -listeningPort 80
  
 where the **target** parameter points to the domain that should be proxied (url scheme should be included)
 and **phishing** defines the phishing domain. 
@@ -71,10 +73,10 @@ Note: Ensure to add a certificate to the configuration file if you want to serve
 Example configuration file:
 
     {
-      "phishingDomain": "phishing-domain.com.dev",
+      "phishingDomain": "loopback.modlishka.io",
       "listeningPort": "443",
       "listeningAddress": "127.0.0.1",
-      "target": "https://target-domain.com",
+      "target": "https://target-victim-domain.com",
       "targetResources": "",
       "targetRules":         "PC9oZWFkPg==:",
       "terminateTriggers": "",
