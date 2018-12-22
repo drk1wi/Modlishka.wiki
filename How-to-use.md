@@ -127,9 +127,11 @@ In case, for some reason, you want to provide the content of the PEM certificate
 Similar as in case of the certificate, base64 encode the SSL certificate key.
  
  * **certPool**    
+
 Base64 encoded Certification Authority certificate
   
  * **config**     
+
 Path to the JSON configuration file.
 It is recommended to either use cmd line parameters or configuration files.
  
@@ -141,22 +143,28 @@ If you want Modlishka to automatically collect credentials, then you should crea
 HTTP Post body contains: " _param1=test&param2=test2&password=secret&username=test_ ", then the regular expression for password should be: "_password=([^\W]+)&_" and for username "_username=([^\W]+)_".
 
  * **debug**   
+
 Print detailed debug information from the translation and proxying process.
   
  * **disableSecurity**   
+
 There is not particular reason to disable this option. "Here be dragons".
    
 * **jsRules**    
+
 Comma separated list of URL patterns and JS base64 encoded payloads that will be injected. 
 For example, if you want to inject to www.loopback.modlishka.io page an alert(1), then you should use the following parameter value:   "jsRules":"www.loopback.modlishka.io:YWxlcnQoIlBoaXNoZWQiKTs=", base64decode("YWxlcnQoIlBoaXNoZWQiKTs=") => 'alert("Phished");'
 
 * **listeningAddress** 
+
 Address of the interface on which Modlishka should listen (default "127.0.0.1")
      
 * **listeningPort** 
+
 Number of the port on which Modlishka should listen (default "443")
 
 * **log** 
+
 Local file to which fetched requests will be written (appended). This is the main source, from which the credentials should be collected.
 
 * **phishingDomain** 
@@ -164,20 +172,24 @@ Local file to which fetched requests will be written (appended). This is the mai
 Phishing domain that we will be using to create - Ex.: loopback.modlishka.io
 
 * **plugins**      
+
 Comma separated list of enabled plugin names (default "all")
       
 * **postOnly**      
+
 Enable in case you want to only log HTTP POST requests
 
 
 * **rules**         
+
 Comma separated list of static strings and their replacements all base64 encoded.
 For example:
 
 If you want to remove 'integrity' attribute from the html tag response, you would add the following parameter:
 -rules "aW50ZXJncml0eT0ic2hh,aW50ZXJncmlhdHk9InNoYQ=="
 
-* **target**         
+* **target**   
+      
 URL of the target website - Ex.: https://target-victim-website-example.com
 
 * **targetRes**         
@@ -195,15 +207,19 @@ account.loopback.modlishka.io - URL that will be loaded after user successfully 
 Note: that this option will prevent user from coming back after his session was terminated. He will always receive an HTTP 302(redirect) to the target domain or 'terminateUrl' parameter value. 
 
 * **terminateUrl**   
+
 URL to redirect the client after session termination was triggered.
      
 * **tls**   
+
 Enable TLS (default false)
      
 * **trackingCookie**   
+
 Name of the HTTP cookie used to track the victim (default "id")
 
 * **trackingParam**   
+
 Name of the HTTP parameter used to track the victim (default "id"). You will use this parameter to create you URLS to the phishing campaign:
 
 https://loopback.modlishka.io/?id=[UUID_identifier]. 
