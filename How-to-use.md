@@ -18,7 +18,7 @@ Add '**A**' record with the right IP address and a wildcard '**CNAME**' '*' reco
 
 All subdomains should resolve to the same IP address.
 
-If you need an temporary domain for testing on your local machine  you can use : **loopback.modlishka.io domain** (resolves to 127.0.0.1 for *.loopback.modlishka.io) 
+If you need an temporary domain for testing on your local machine  you can use : "**loopback.modlishka.io domain**" (resolves to 127.0.0.1 for *.loopback.modlishka.io queries) 
 
 Modlishka currently supports the following domain schemes:
 
@@ -29,7 +29,7 @@ Tip: Try to find domain names with different tlds or that are mistyped.
 
 **b. _'Nested'_ domain translation**
 
-Example: victim.com.α.host
+Example: 'victim.com.α.host'
 Tip: Try to find the shortest possible domain name and include the target domain as a subdomain.
 
 The choice of the right approach is yours. There are a lot of different registrars out there which you can use to find you perfect domain.
@@ -97,7 +97,6 @@ Example configuration file:
 
 Modlishka supports the following parameters:
 
-    
  * **acmeDNSMethod** 
       
 This is the 'letsencrypt' plugin parameter, that defines the dns verification method for you DNS service, that will be used during automatic SSL certificate generation.
@@ -109,7 +108,7 @@ Remember to export you API keys as env. variables.
 * **acmeDomain**
 
 Phishing domain for which we want to grab the SSL certificate. For example : my-phishing-domain.com.
-TIP: Domains can have multiple levels.
+TIP: Domains can have multiple levels ex. tartegsite.com.my-phishing-domain.com.
       
  * **acmeOuput**     
 
@@ -134,60 +133,81 @@ Base64 encoded Certification Authority certificate
 Path to the JSON configuration file.
 It is recommended to either use cmd line parameters or configuration files.
  
- * **credParams**       
+username=([^\W]+)    
+This is parametr is registered by the 'control_panel' plugin. It's a comma separated list of username and password matching patterns using groups (regex). These values are also base64 encoded.
 
-      -credParams string
-          	Credential regexp collector with matching groups. Example baase64(username_regex),baase64(password_regex)
+If you want Modlishka to automatically collect credentials, then you should create a regular expression that will pick the right value from the HTTP body. For instance:
 
-      -debug
-        	Print debug information
+HTTP Post body contains: " _param1=test&param2=test2&password=secret&username=test_ ", then the regular expression for password should be: "_password=([^\W]+)&_" and for username "_username=([^\W]+)_".
+
+ * **debug**   
+Print detailed debug information from the translation and proxying process.
+  
+ * **disableSecurity**   
+There is not particular reason to disable this option. "Here be dragons".
+   
+* **jsRules**    
+Comma separated list of URL patterns and JS base64 encoded payloads that will be injected. 
+For example, if you want to inject to www.loopback.modlishka.io page an alert(1), then you should use the following parameter value:   "jsRules":"www.loopback.modlishka.io:YWxlcnQoIlBoaXNoZWQiKTs=", base64decode("YWxlcnQoIlBoaXNoZWQiKTs=") => 'alert("Phished");'
+
+* **listeningAddress** 
+Address of the interface on which Modlishka should listen (default "127.0.0.1")
+     
+* **listeningPort** 
+Number of the port on which Modlishka should listen (default "443")
+
+* **log** 
+Local file to which fetched requests will be written (appended). This is the main source, from which the credentials should be collected.
+
+* **phishingDomain** 
+
+Phishing domain that we will be using to create - Ex.: loopback.modlishka.io
+
+* **plugins**      
+Comma separated list of enabled plugin names (default "all")
       
-      -disableSecurity
-        	Disable security features like anti-SSRF. Disable at your own risk.
-      
-      -jsRules string
-        	Comma separated list of URL patterns and JS base64 encoded payloads that will be injected. 
-      
-      -listeningAddress string
-        	Listening address (default "127.0.0.1")
-      
-      -listeningPort string
-        	Listening port (default "443")
-      
-      -log string
-        	Local file to which fetched requests will be written (appended)
-      
-      -phishing string
-        	Phishing domain to create - Ex.: target.co
-      
-      -plugins string
-        	Comma seperated list of enabled plugin names (default "all")
-      
-      -postOnly
-        	Log only HTTP POST requests
-      
-      -rules string
-        	Comma separated list of 'string' patterns and their replacements. 
-      
-      -target string
-        	Main target to proxy - Ex.: https://target.com
-      
-      -targetRes string
-        	Comma separated list of target subdomains that need to pass through the  proxy 
-      
-      -terminateTriggers string
-        	Comma separated list of URLs from target's origin which will trigger session termination
-      
-      -terminateUrl string
-        	URL to redirect the client after session termination triggers
-      
-      -tls
-        	Enable TLS (default false)
-      
-      -trackingCookie string
-        	Name of the HTTP cookie used to track the victim (default "id")
-      
-      -trackingParam string
-        	Name of the HTTP parameter used to track the victim (default "id")
+* **postOnly**      
+Enable in case you want to only log HTTP POST requests
+
+
+* **rules**         
+Comma separated list of static strings and their replacements all base64 encoded.
+For example:
+
+If you want to remove 'integrity' attribute from the html tag response, you would add the following parameter:
+-rules "aW50ZXJncml0eT0ic2hh,aW50ZXJncmlhdHk9InNoYQ=="
+
+* **target**         
+URL of the target website - Ex.: https://target-victim-website-example.com
+
+* **targetRes**         
+
+Comma separated list of target subdomains that need to pass additionally handled by the  proxy.
+Sometimes proxy will fail to fetch and translate some of the FQDNs. In this case you should specify those domains.
+Note: Too many domains can have undesirable effects. Ensure to keep this list to minimum.
+
+* **terminateTriggers**         
+  
+Comma separated list of URLs from target's origin which will trigger session termination.
+Example:
+
+account.loopback.modlishka.io - URL that will be loaded after user successfully logged in. In such cases we usually don't want to keep him on our domain. 
+Note: that this option will prevent user from coming back after his session was terminated. He will always receive an HTTP 302(redirect) to the target domain or 'terminateUrl' parameter value. 
+
+* **terminateUrl**   
+URL to redirect the client after session termination was triggered.
+     
+* **tls**   
+Enable TLS (default false)
+     
+* **trackingCookie**   
+Name of the HTTP cookie used to track the victim (default "id")
+
+* **trackingParam**   
+Name of the HTTP parameter used to track the victim (default "id"). You will use this parameter to create you URLS to the phishing campaign:
+
+https://loopback.modlishka.io/?id=[UUID_identifier]. 
+
+Note: This parameter will be stripped on first request (in order to hide the id parameter, which can look a bit suspicious).
 
 
