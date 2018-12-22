@@ -13,7 +13,9 @@ If you don't want to always verify if the domain name in the URL bar of your bro
  
 
 ### 3. Some website do not work properly. What should I do?
-You will have to instruct the proxy how to handle responses that contain non trivial FQDNs, obfuscated JavaScript code, dynamically added html security attributes (like "integrity").
+
+You will have to instruct the proxy how to handle responses that contain non trivial FQDNs, obfuscated JavaScript code, dynamically added html security attributes (like "integrity"),etc. This requires some manual tuneup of your configuration file.
+
 The following parameters will be helpful to do this:
 
       -rules string
@@ -23,3 +25,5 @@ The following parameters will be helpful to do this:
         	Comma separated list of target subdomains that need to pass through the proxy 
 
 Refer to the 'How to use' for further explanation [page](https://github.com/drk1wi/Modlishka/wiki/How-to-use).
+
+Note: In case of SSL certificate warnings for nested subdomains this might be related to this 'enhancement' [issue](https://github.com/drk1wi/Modlishka/issues/1).
