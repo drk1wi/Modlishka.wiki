@@ -27,3 +27,7 @@ The following parameters will be helpful to do this:
 Refer to the 'How to use' for further explanation [page](https://github.com/drk1wi/Modlishka/wiki/How-to-use).
 
 Note: In case of SSL certificate warnings for nested subdomains this might be related to this 'enhancement' [issue](https://github.com/drk1wi/Modlishka/issues/1).
+
+### 3. Error: too many open files.
+You will have to increase your ulimit:
+  
