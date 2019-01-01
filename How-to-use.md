@@ -97,23 +97,26 @@ Example configuration file:
       "certPool": ""
     }
 
-Modlishka supports the following parameters:
+Modlishka supports the following command line parameters:
       
  * **cert** 
-In case, for some reason, you want to provide the content of the PEM certificate through the command line parameter. Base64 encode it to create a single string (bash is very picky about extra chars.)       	
+In case, for some reason, you want to provide the content of the PEM certificate through the command line parameter. Base64 encode it to create a single string (bash is very picky about extra chars.)      
+Note: For JSON file the certificate does not have to be base64 encoded. Just remember to replace all new lines with a '\n'. 	
  
  * **certKey**     
 
 Similar as in case of the certificate, base64 encode the SSL certificate key.
- 
+Note: For JSON file the certificate key does not have to be base64 encoded. Just remember to replace all new lines with a '\n'. 	
+
  * **certPool**    
 
 Base64 encoded Certification Authority certificate
-  
+Note: For JSON file the certificate pool does not have to be base64 encoded. Just remember to replace all new lines with a '\n'. 	
+
  * **config**     
 
 Path to the JSON configuration file.
-It is recommended to either use cmd line parameters or configuration files.
+Note: It is recommended to either use cmd line parameters or configuration files. 
  
  * **credParams**   
 
