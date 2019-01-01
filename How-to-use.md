@@ -55,7 +55,7 @@ Replace the _const CA_CERT_ variable with the content of MyRootCA.pem file and _
 
 Install and trust the MyRootCA.pem in your browsers certificate store and you are all done. The 'autocert' plugin will automatically generate a certificate for you phishing domain each time you launch the tool.
 
-## 2. Using the proxy
+## 2. Using the tool
 
 You can use and configure Modlishka through the command line parameters. 
 
@@ -116,7 +116,8 @@ Path to the JSON configuration file.
 It is recommended to either use cmd line parameters or configuration files.
  
  * **credParams**   
-This is parametr is registered by the 'control_panel' plugin. It's a comma separated list of username and password matching patterns using groups (regex). These values are also base64 encoded.
+
+This is parameter is registered by the 'control_panel' plugin. It's a comma separated list of username and password matching patterns using groups (regex). These values are also base64 encoded.
 
 If you want Modlishka to automatically collect credentials, then you should create a regular expression that will pick the right value from the HTTP body. For instance:
 
