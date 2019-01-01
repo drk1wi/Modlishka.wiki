@@ -2,9 +2,9 @@
 
 You will first have to fetch the latest source code:
 
-    git clone https://github.com/drk1wi/modlishka/master
+    $ go get -u github.com/drk1wi/Modlishka
+    $ cd $GOPATH/src/github.com/drk1wi/Modlishka/
 
-or download the zip archive from [here](https://github.com/drk1wi/Modlishka/zipball/master).
 
 ## 2. Compile
 
@@ -22,7 +22,7 @@ You can also compile for one of the predefined targets:
 ## 2. Run the proxy
 
 If everything was compiled properly. Then you should have a compiled Modlishka binary in the 'dist' folder. 
-In order to start playing with it just execute the binary and review the different options that are avaialble:
+Execute the binary and review the different options that are available:
 
     ./dist/proxy -h
 
