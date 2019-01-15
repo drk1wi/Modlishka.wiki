@@ -66,7 +66,7 @@ The following command will launch the proxy without any encryption (it's also a 
 where the **target** parameter points to the domain that should be proxied (url scheme should be included)
 and **phishingDomain** defines the phishing domain. 
 
-A better and more convenient approach is to use JSON configuration files. You can find example files [here](https://github.com/drk1wi/Modlishka/templates/).
+A better and more convenient approach is to use JSON configuration files. You can find example files [here](https://github.com/drk1wi/Modlishka/tree/master/templates).
 
     $ sudo ./dist/proxy   -config your.config.json
 
