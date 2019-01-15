@@ -141,7 +141,8 @@ For example, if you want to inject to www.loopback.modlishka.io page an alert(1)
 
 * **listeningAddress** 
 
-Address of the interface on which Modlishka should listen (default "127.0.0.1")
+Address of the interface on which Modlishka should listen (default "127.0.0.1").
+If you want to listen on all interfaces, use "0.0.0.0". Otherwise, the port will be seen as closed.
      
 * **listeningPort** 
 
