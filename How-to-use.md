@@ -45,8 +45,9 @@ The easiest way to get a trusted certificate for your domain is to use the ['acm
 
     awk '{printf "%s\\n", $0}' file
 
+That's it. Your SSL certificate set up should be ready.
 
-You can also use the 'autocert' plugin:
+Alternatively you can also use the 'autocert' plugin for testing:
  
     $ openssl genrsa -out MyRootCA.key 2048
     $ openssl req -x509 -new -nodes -key MyRootCA.key -sha256 -days 1024 -out MyRootCA.pem
