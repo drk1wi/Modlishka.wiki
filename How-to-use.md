@@ -175,6 +175,8 @@ For example:
 If you want to remove 'integrity' attribute from the html tag response, you would add the following parameter:
 -rules "aW50ZXJncml0eT0ic2hh,aW50ZXJncmlhdHk9InNoYQ=="
 
+Note: This currently replaces strings in HTTP responses. If you want to modify the HTTP request check out the ./plugins/[template](https://github.com/drk1wi/Modlishka/blob/master/plugin/template.go).
+
 * **target**   
       
 URL of the target website - Ex.: https://target-victim-website-example.com
