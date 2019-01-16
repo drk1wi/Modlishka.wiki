@@ -101,6 +101,7 @@ Example configuration file:
 Modlishka supports the following command line parameters:
       
  * **cert** 
+
 In case, for some reason, you want to provide the content of the PEM certificate through the command line parameter. Base64 encode it to create a single string (bash is very picky about extra chars.)      
 Note: For JSON file the certificate does not have to be base64 encoded. Just remember to replace all new lines with a '\n'. 	
  
@@ -155,7 +156,7 @@ Local file to which fetched requests will be written (appended). This is the mai
 
 * **phishingDomain** 
 
-Phishing domain that we will be using to create - Ex.: loopback.modlishka.io
+Phishing domain that we will be using to create - Ex.: loopback.modlishka.io (without the url scheme: http/https)
 
 * **plugins**      
 
