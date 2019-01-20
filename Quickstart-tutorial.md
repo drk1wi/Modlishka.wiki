@@ -17,7 +17,7 @@ Edit the 'plugin/autocert.go' [file](https://github.com/drk1wi/Modlishka/blob/ma
 
 * Replace the [**const CA_CERT**](https://github.com/drk1wi/Modlishka/blob/16796c9548eeebb7f27ec6153595b919c54854dd/plugin/autocert.go#L33) variable with the content of the **MyRootCA.pem** file (copy and paste).
 
-* Replace the [**const CA_CERT_KEY_**](https://github.com/drk1wi/Modlishka/blob/16796c9548eeebb7f27ec6153595b919c54854dd/plugin/autocert.go#L34) variable with the content of the **MyRootCA.key** file (copy and paste).
+* Replace the [**const CA_CERT_KEY**](https://github.com/drk1wi/Modlishka/blob/16796c9548eeebb7f27ec6153595b919c54854dd/plugin/autocert.go#L34) variable with the content of the **MyRootCA.key** file (copy and paste).
 
 Install and set the right trust level for the 'MyRootCA' (MyRootCA.pem file) CA in your browsers certificate store:
 
