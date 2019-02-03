@@ -26,12 +26,3 @@ Refer to the 'How to use' for further explanation [page](https://github.com/drk1
 
 Note: In case of SSL certificate warnings for nested subdomains this might be related to this 'enhancement' [issue](https://github.com/drk1wi/Modlishka/issues/1).
 
-### 4. Error: too many open files.
-You will have to increase your connection limits:
-
-      # ulimit -n 102400
-      # sysctl -w net.ipv4.tcp_tw_reuse=1
-      # sysctl -w net.ipv4.tcp_tw_recycle=1
-      # sysctl -w net.ipv4.ip_local_port_range=50000
-      # echo 300000 > /proc/sys/fs/nr_open
-      # echo 300000 > /proc/sys/fs/file-max
