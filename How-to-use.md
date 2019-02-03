@@ -166,17 +166,6 @@ Comma separated list of enabled plugin names (default "all")
 
 Enable in case you want to only log HTTP POST requests
 
-
-* **rules**         
-
-Comma separated list of static strings and their replacements all base64 encoded.
-For example:
-
-If you want to remove 'integrity' attribute from the html tag response, you would add the following parameter:
--rules "aW50ZXJncml0eT0ic2hh,aW50ZXJncmlhdHk9InNoYQ=="
-
-Note: This currently replaces strings in HTTP responses. If you want to modify the HTTP request check out the ./plugins/[template](https://github.com/drk1wi/Modlishka/blob/master/plugin/template.go).
-
 * **target**   
       
 URL of the target website - Ex.: https://target-victim-website-example.com
@@ -187,6 +176,15 @@ Comma separated list of target subdomains that need to pass additionally handled
 Sometimes proxy will fail to fetch and translate some of the FQDNs. In this case you should specify those domains.
 Note: Too many domains can have undesirable effects. Ensure to keep this list to minimum.
 
+* **targetRules**         
+
+Comma separated list of static strings and their replacements all base64 encoded.
+For example:
+
+If you want to remove 'integrity' attribute from the html tag response, you would add the following parameter:
+-targetRules "aW50ZXJncml0eT0ic2hh,aW50ZXJncmlhdHk9InNoYQ=="
+
+Note: This currently replaces strings in HTTP responses. If you want to modify the HTTP request check out the ./plugins/[template](https://github.com/drk1wi/Modlishka/blob/master/plugin/template.go).
 * **terminateTriggers**         
   
 Comma separated list of URLs from target's origin which will trigger session termination.
