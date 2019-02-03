@@ -16,7 +16,7 @@ You will have to instruct the proxy how to handle responses that contain non tri
 
 The following parameters will be helpful to do this:
 
-      -rules string
+      -targetRules string
         	Comma separated list of 'string' patterns and their replacements. 
 
       -targetRes string
