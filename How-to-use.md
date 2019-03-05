@@ -169,6 +169,7 @@ Enable in case you want to only log HTTP POST requests
 * **target**   
       
 URL of the target website - Ex.: https://target-victim-website-example.com
+
 Note: Try to aim at the root domain, since most of the subdomains will be handled automatically. 
 
 * **targetRes**         
