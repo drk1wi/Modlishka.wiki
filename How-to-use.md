@@ -138,9 +138,11 @@ Print detailed debug information from the translation and proxying process.
 There is not particular reason to disable this option. "Here be dragons".
    
 * **forceHTTPS** 
+
 Strip all clear-text from the traffic and proxy through HTTPS only. This will force the proxy to rewrite all URLS to 'https' url scheme and listen on port 443/HTTP only.
 
 * **forceHTTP** 
+
 Strip all TLS from the traffic and proxy through HTTP only. This will force the proxy to rewrite all URLS to 'http' url scheme  and listen on port 80/HTTP only.
 
 * **dynamicMode** 
