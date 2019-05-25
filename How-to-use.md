@@ -62,10 +62,10 @@ You can use and configure Modlishka through the command line parameters.
 
 The following command will launch the proxy without any encryption (it's also a great way to MITM pages and strip encryption from the whole communication channel for the target web page) 
 
-    $ sudo ./dist/proxy   -target https://target-domain.com -phishingDomain loopback.modlishka.io -listeningPort 80
+    $ sudo ./dist/proxy   -target https://target-domain.com -proxyDomain loopback.modlishka.io -listeningPort 80
  
 where the **target** parameter points to the domain that should be proxied (url scheme should be included)
-and **phishingDomain** defines the phishing domain. 
+and **proxyDomain** defines the phishing domain. 
 
 A better and more convenient approach is to use JSON configuration files. You can find example files [here](https://github.com/drk1wi/Modlishka/tree/master/templates).
 
@@ -76,18 +76,19 @@ Note: Ensure to add a certificate to the configuration file if you want to serve
 Example configuration file:
 
     {
-      "phishingDomain": "loopback.modlishka.io",
-      "listeningPort": "443",
+      "proxyDomain": "loopback.modlishka.io",
       "listeningAddress": "127.0.0.1",
-      "target": "https://target-victim-domain.com",
+      "target": "target-victim-domain.com",
       "targetResources": "",
       "targetRules":         "PC9oZWFkPg==:",
       "terminateTriggers": "",
       "terminateRedirectUrl": "",
       "trackingCookie": "id",
       "trackingParam": "id",
-      "useTls": true,
       "jsRules":"",
+      "forceHTTPS": false,
+      "forceHTTP": false,
+      "dynamicMode": false,
       "debug": true,
       "logPostOnly": false,
       "disableSecurity": false,
@@ -136,6 +137,16 @@ Print detailed debug information from the translation and proxying process.
 
 There is not particular reason to disable this option. "Here be dragons".
    
+* **forceHTTPS** 
+Strip all clear-text from the traffic and proxy through HTTPS only. This will force the proxy to rewrite all URLS to 'https' url scheme and listen on port 443/HTTP only.
+
+* **forceHTTP** 
+Strip all TLS from the traffic and proxy through HTTP only. This will force the proxy to rewrite all URLS to 'http' url scheme  and listen on port 80/HTTP only.
+
+* **dynamicMode** 
+
+Enable dynamic mode for 'Client Domain Hooking'
+
 * **jsRules**    
 
 Comma separated list of URL patterns and JS base64 encoded payloads that will be injected. 
@@ -146,17 +157,14 @@ For example, if you want to inject to www.loopback.modlishka.io page an alert(1)
 Address of the interface on which Modlishka should listen (default "127.0.0.1").
 If you want to listen on all interfaces, use "0.0.0.0". Otherwise, the port will be seen as closed.
      
-* **listeningPort** 
-
-Number of the port on which Modlishka should listen (default "443")
 
 * **log** 
 
 Local file to which fetched requests will be written (appended). This is the main source, from which the credentials should be collected.
 
-* **phishingDomain** 
+* **proxyDomain** 
 
-Phishing domain that we will be using to create - Ex.: loopback.modlishka.io (without the url scheme: http/https)
+Proxy domain that we will be using to create - Ex.: loopback.modlishka.io (127.0.0.1) (without the url scheme: http/https)
 
 * **plugins**      
 
@@ -166,6 +174,14 @@ Comma separated list of enabled plugin names (default "all")
 
 Enable in case you want to only log HTTP POST requests
 
+* **proxyAddress**
+
+Proxy that should be used (socks/https/http) - e.g.: http://127.0.0.1:8080 
+     
+* **proxyDomain**
+
+Proxy domain name that will be used - e.g.: proxy.tld
+  
 * **target**   
       
 URL of the target website - Ex.: https://target-victim-website-example.com
@@ -198,10 +214,7 @@ Note: that this option will prevent user from coming back after his session was 
 * **terminateUrl**   
 
 URL to redirect the client after session termination was triggered.
-     
-* **tls**   
-
-Enable TLS (default false)
+    
      
 * **trackingCookie**   
 
