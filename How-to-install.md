@@ -2,8 +2,7 @@
 
 You will first have to fetch the latest source code:
 
-    $ go get -u github.com/drk1wi/Modlishka
-    $ cd $GOPATH/src/github.com/drk1wi/Modlishka/
+    $ git clone https://github.com/drk1wi/Modlishka.git
 
 
 ## 2. Compile
