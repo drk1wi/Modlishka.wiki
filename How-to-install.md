@@ -2,7 +2,7 @@
 
 You will first have to fetch the latest source code:
 
-    $ git clone https://github.com/drk1wi/Modlishka.git
+    $ git clone https://github.com/drk1wi/Modlishka
 
 
 ## 2. Compile
