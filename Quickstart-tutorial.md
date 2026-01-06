@@ -1,34 +1,51 @@
-This is an introduction step by step tutorial on how to set up Modlishka for local testing.
+# Quickstart Tutorial
 
-### 1. Fetch the tool
+This tutorial shows how to set up Modlishka for local testing.
 
-```console
-$ go get -u github.com/drk1wi/Modlishka
-$ cd $GOPATH/src/github.com/drk1wi/Modlishka/
-```
-### 2. Configure the 'autocert' plugin 
+## 1. Install Modlishka
 
-```console
-$ openssl genrsa -out MyRootCA.key 2048`
-$ openssl req -x509 -new -nodes -key MyRootCA.key -sha256 -days 1024 -out MyRootCA.pem
+```bash
+git clone https://github.com/drk1wi/Modlishka.git
+cd Modlishka
+make
 ```
 
-Edit the 'plugin/autocert.go' [file](https://github.com/drk1wi/Modlishka/blob/master/plugin/autocert.go):
-
-* Replace the [**const CA_CERT**](https://github.com/drk1wi/Modlishka/blob/16796c9548eeebb7f27ec6153595b919c54854dd/plugin/autocert.go#L33) variable with the content of the **MyRootCA.pem** file (copy and paste).
-
-* Replace the [**const CA_CERT_KEY**](https://github.com/drk1wi/Modlishka/blob/16796c9548eeebb7f27ec6153595b919c54854dd/plugin/autocert.go#L34) variable with the content of the **MyRootCA.key** file (copy and paste).
-
-Install and set the right trust level for the 'MyRootCA' (MyRootCA.pem file) CA in your browsers certificate store:
-
-* [Firefox](https://wiki.mozilla.org/CA/AddRootToFirefox)
-* [Chrome](https://support.google.com/chrome/a/answer/6342302?hl=en)
-
-#### 3. Compile and launch "Modlishka" using one of the example config files
-    
-```console
-$ make
-$ sudo ./dist/proxy  -config templates/google.com_gsuite.json
+Or using go install:
+```bash
+go install github.com/drk1wi/Modlishka@latest
 ```
-#### 3. Test the webpage through your browser
-Open your browser and paste in the following URL: [https://loopback.modlishka.io](https://loopback.modlishka.io)
+
+## 2. Configure the 'autocert' Plugin
+
+Generate a self-signed CA certificate:
+
+```bash
+openssl genrsa -out MyRootCA.key 2048
+openssl req -x509 -new -nodes -key MyRootCA.key -sha256 -days 1024 -out MyRootCA.pem
+```
+
+Edit `plugin/autocert.go`:
+
+1. Replace the `const CA_CERT` variable with the content of `MyRootCA.pem`
+2. Replace the `const CA_CERT_KEY` variable with the content of `MyRootCA.key`
+
+Rebuild after editing:
+```bash
+make
+```
+
+Install the CA certificate in your browser:
+- [Firefox](https://wiki.mozilla.org/CA/AddRootToFirefox)
+- [Chrome](https://support.google.com/chrome/a/answer/6342302?hl=en)
+
+## 3. Launch Modlishka
+
+```bash
+sudo ./dist/proxy -config templates/google.com_gsuite.json
+```
+
+## 4. Test
+
+Open your browser and navigate to: https://loopback.modlishka.io
+
+The `loopback.modlishka.io` domain resolves to `127.0.0.1`, making it convenient for local testing.

@@ -1,16 +1,22 @@
-Welcome to the 'Modlishka' wiki page!
+# Modlishka Wiki
 
-This page will give you a quick overview on how to start using the reverse proxy.
+Welcome to the Modlishka documentation.
 
-## 1. How to install
+## Getting Started
 
-* https://github.com/drk1wi/Modlishka/wiki/How-to-install
+1. **[Installation](How-to-install)** - Install Modlishka
+2. **[Quickstart](Quickstart-tutorial)** - Local testing setup
+3. **[How to Use](How-to-use)** - Full configuration guide
+4. **[FAQ](FAQ)** - Common questions
 
-## 2. How to use Modlishka
+## Requirements
 
-* https://github.com/drk1wi/Modlishka/wiki/Quickstart-tutorial
-* https://github.com/drk1wi/Modlishka/wiki/How-to-use
+- Go 1.24+
+- Wildcard SSL certificate (for production)
+- Registered domain (for production)
 
-## 3. FAQ
+## Quick Install
 
-* https://github.com/drk1wi/Modlishka/wiki/FAQ
+```bash
+go install github.com/drk1wi/Modlishka@latest
+```

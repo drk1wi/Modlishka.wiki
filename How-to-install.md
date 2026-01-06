@@ -1,29 +1,47 @@
-## 1. Fetch the source
+# Installation
 
-You will first have to fetch the latest source code:
+## Requirements
 
-    $ git clone https://github.com/drk1wi/Modlishka
+- Go 1.24 or later
+- Git (for manual build)
 
+## Option 1: Using go install (Recommended)
 
-## 2. Compile
+```bash
+go install github.com/drk1wi/Modlishka@latest
+```
 
-Run the following command:
+The binary will be installed to `$GOPATH/bin` or `$HOME/go/bin`.
 
-    make
+## Option 2: Manual Build
 
-You can also compile for one of the predefined targets:
+### 1. Fetch the source
 
-    make linux
-    make windows
-    make freebsd
+```bash
+git clone https://github.com/drk1wi/Modlishka.git
+cd Modlishka
+```
 
+### 2. Compile
 
-## 2. Run the proxy
+Default build:
+```bash
+make
+```
 
-If everything was compiled properly. Then you should have a compiled Modlishka binary in the 'dist' folder. 
-Execute the binary and review the different options that are available:
+Cross-compile for specific platforms:
+```bash
+make build_linux
+make build_windows
+make build_freebsd
+```
 
-    ./dist/proxy -h
+### 3. Run the proxy
 
+The compiled binary will be in the `dist` folder:
 
+```bash
+./dist/proxy -h
+```
 
+This displays all available command line options.
